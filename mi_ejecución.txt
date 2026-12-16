@@ -1,0 +1,46 @@
+PRÁCTICA DE SUPERCOMPUTACIÓN CON SLURM
+Autora: Luna López Coleto
+
+1. NOMBRE DEL SCRIPT EJECUTADO
+
+01-cola.sbatch
+
+2. COMANDO UTILIZADO PARA ENVIAR EL TRABAJO A LA COLA
+
+primero=$(sbatch --parsable 01-cola.sbatch)
+
+3. IDENTIFICADOR DEL TRABAJO (JobID)
+
+1
+
+4. CONSULTA DEL ESTADO DEL TRABAJO
+
+Comando utilizado:
+squeue -u "$USER"
+
+Salida obtenida:
+JOBID PARTITION NAME USER ST TIME NODES NODELIST(REASON)
+1     docencia  cola hpc  PD 0:00 1     (None)
+
+Comprobación del estado final:
+scontrol show job "$primero" | grep JobState
+
+Salida obtenida:
+JobState=COMPLETED Reason=None Dependency=(null)
+
+5. CONTENIDO DEL FICHERO DE SALIDA
+
+Comando utilizado:
+cat cola-1.out
+
+Salida obtenida:
+Trabajo 1 en codespaces-4af0f1
+2026-12-16T18:07:22+00:00
+2026-12-16T18:09:22+00:00
+
+6. INTERPRETACIÓN DEL RESULTADO
+
+El trabajo finalizó correctamente, tal y como indica
+el estado COMPLETED. El tiempo transcurrido entre el
+inicio y la finalización fue de 120 segundos, coincidiendo
+con la instrucción sleep 120 incluida en el script.
